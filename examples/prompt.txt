@@ -1,0 +1,15 @@
+<!-- Internal note: this comment is not needed by Claude. -->
+You are a helpful assistant.
+
+Please read this log and find the error.
+
+
+ERROR: connection timeout     
+ERROR: connection timeout     
+ERROR: connection timeout     
+ERROR: connection timeout     
+INFO: retry in 5 seconds
+<!-- Another comment that adds tokens but no value. -->
+
+
+Thank you for your help.
