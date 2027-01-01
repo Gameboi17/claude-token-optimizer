@@ -1,0 +1,38 @@
+name: Claude Token Optimizer
+description: Reduce tokens in a prompt or context file before Claude reads it.
+branding:
+  icon: zap
+  color: purple
+
+inputs:
+  input:
+    description: Path to the input file.
+    required: true
+  output:
+    description: Path to write the optimized file.
+    required: true
+  dedupe:
+    description: Set to "true" to remove repeated lines (good for logs).
+    required: false
+    default: "false"
+  keep-html-comments:
+    description: Set to "true" to keep HTML comments.
+    required: false
+    default: "false"
+  quiet:
+    description: Set to "true" to hide token statistics.
+    required: false
+    default: "false"
+
+runs:
+  using: composite
+  steps:
+    - name: Optimize text for Claude
+      shell: bash
+      run: |
+        python3 "${{ github.action_path }}/token_optimizer.py" \
+          --input "${{ inputs.input }}" \
+          --output "${{ inputs.output }}" \
+          ${{ inputs.dedupe == 'true' && '--dedupe' || '' }} \
+          ${{ inputs.keep-html-comments == 'true' && '--keep-html-comments' || '' }} \
+          ${{ inputs.quiet == 'true' && '--quiet' || '' }}
