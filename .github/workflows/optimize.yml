@@ -1,0 +1,29 @@
+name: Optimize prompt for Claude
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "examples/prompt.txt"
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Optimize the prompt
+        uses: ./
+        with:
+          input: examples/prompt.txt
+          output: optimized/prompt.txt
+          dedupe: "true"
+
+      - name: Show the result
+        run: cat optimized/prompt.txt
+
+      - name: Upload the result
+        uses: actions/upload-artifact@v4
+        with:
+          name: optimized-prompt
+          path: optimized/prompt.txt
